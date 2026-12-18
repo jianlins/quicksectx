@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         buildplat:
-          - [ubuntu-latest, manylinux_x86_64]
+          - [ubuntu-24.04, manylinux_x86_64]
           - [macos-latest, macosx_universal2]
           - [windows-latest, win_amd64]
         python:
@@ -65,7 +65,7 @@ jobs:
 
   build_sdist:
     name: Build Source Distribution
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -92,7 +92,7 @@ jobs:
     needs:
       - build_wheels
       - build_sdist
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
